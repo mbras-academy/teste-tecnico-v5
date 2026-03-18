@@ -3,6 +3,7 @@
 import { PropertyCard } from "./components/PropertyCard";
 import { fetchProperties } from "../../lib/api";
 import type { PropertySummary } from "@repo/shared/domain/Property";
+import { SearchFilters } from "./components/SearchFilters";
 
 type SearchParams = {
   neighborhood?: string;
@@ -32,14 +33,13 @@ export default async function ImoveisPage({
     properties = await fetchProperties(filters);
   } catch (error) {
     console.error("Failed to fetch properties:", error);
-    // Graceful degradation para dev mode sem backend
   }
 
   return (
     <div>
       <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 24 }}>Imóveis</h1>
 
-      {/* TODO: SearchFilters vai aqui (Módulo 3) */}
+      <SearchFilters />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
         {properties.map((prop: PropertySummary) => (

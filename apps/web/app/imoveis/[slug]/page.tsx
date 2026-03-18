@@ -12,12 +12,7 @@ export default async function PropertyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  let property = null;
-  try {
-    property = await fetchPropertyBySlug(slug);
-  } catch (error) {
-    console.error(`Failed to fetch property by slug (${slug}):`, error);
-  }
+  const property = await fetchPropertyBySlug(slug);
 
   if (!property) notFound();
 
