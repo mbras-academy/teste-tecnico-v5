@@ -9,6 +9,7 @@ export interface QueuedOperation {
   payload: unknown;
   createdAt: number;
   retryCount: number;
+  lastAttemptAt?: number;
   status: "PENDING" | "PROCESSING" | "FAILED" | "DONE";
 }
 
@@ -47,24 +48,99 @@ interface UseOfflineQueueOptions {
  *
  * - processing: boolean indicando se está processando a fila
  */
+
 export function useOfflineQueue({ executor, maxRetries = 5 }: UseOfflineQueueOptions) {
-  // TODO: Candidato implementa
+  const [queue, setQueue] = useState<QueuedOperation[]>([]);
+  const isProcessing = useRef(false);
 
   const enqueue = useCallback(
     (op: Omit<QueuedOperation, "id" | "createdAt" | "retryCount" | "status">) => {
-      throw new Error("Not implemented");
+      setQueue((current) => {
+        // Idempotência: não duplica se já há uma PENDING igual
+        const exists = current.find(
+          (item) =>
+            item.entityId === op.entityId &&
+            item.type === op.type &&
+            item.status === "PENDING"
+        );
+        if (exists) return current;
+
+        const newOp: QueuedOperation = {
+          ...op,
+          id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+          createdAt: Date.now(),
+          retryCount: 0,
+          status: "PENDING",
+        };
+        return [...current, newOp];
+      });
     },
     []
   );
 
   const processQueue = useCallback(async (): Promise<ProcessResult> => {
-    throw new Error("Not implemented");
-  }, []);
+    if (isProcessing.current) return { processed: 0, failed: 0, skipped: 0 };
+    isProcessing.current = true;
+
+    let result: ProcessResult = { processed: 0, failed: 0, skipped: 0 };
+    // Aqui operamos na fila em memória do estado.
+    const pendingOps = [...queue]
+      .filter((op) => op.status === "PENDING")
+      .sort((a, b) => a.createdAt - b.createdAt);
+
+    for (const op of pendingOps) {
+      // Verificar Backoff Exponencial
+      if (op.retryCount > 0 && op.lastAttemptAt) {
+        const delay = 1000 * Math.pow(2, op.retryCount - 1);
+        if (Date.now() - op.lastAttemptAt < delay) {
+          result.skipped++;
+          continue;
+        }
+      }
+
+      // Marcar como PROCESSING
+      setQueue((prev) =>
+        prev.map((item) => item.id === op.id ? { ...item, status: "PROCESSING", lastAttemptAt: Date.now() } : item)
+      );
+
+      try {
+        await executor(op);
+
+        // Sucesso -> DONE
+        setQueue((prev) =>
+          prev.map((item) => item.id === op.id ? { ...item, status: "DONE" } : item)
+        );
+        result.processed++;
+      } catch (error) {
+        // Falha -> Incrementar retry ou FAILED
+        const nextRetryCount = op.retryCount + 1;
+        const reachedMax = nextRetryCount >= maxRetries;
+
+        setQueue((prev) =>
+          prev.map((item) =>
+            item.id === op.id
+              ? {
+                ...item,
+                status: reachedMax ? "FAILED" : "PENDING",
+                retryCount: nextRetryCount,
+                lastAttemptAt: Date.now()
+              }
+              : item
+          )
+        );
+
+        if (reachedMax) result.failed++;
+      }
+    }
+
+    isProcessing.current = false;
+    return result;
+  }, [queue, executor, maxRetries]);
 
   return {
     enqueue,
     processQueue,
-    pending: [] as QueuedOperation[],
-    processing: false,
+    pending: queue.filter((op) => op.status === "PENDING" || op.status === "PROCESSING"),
+    processing: isProcessing.current,
   };
 }

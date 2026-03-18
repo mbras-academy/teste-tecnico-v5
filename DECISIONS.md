@@ -31,12 +31,12 @@ O teste `render-count.test.tsx` detectaria que **todos os 5 itens re-renderizam*
 
 ## 3. Trade-off do Sync (máx 5 linhas)
 
-<!-- A resolução de conflito que implementei tem uma fraqueza: [descreva]. Se tivesse mais tempo, eu: [descreva]. -->
+A fraqueza é que se dois corretores offline adicionarem notas ao mesmo imóvel, quando sincronizarem, o último apaga a nota do primeiro (já que o LOCAL substitui o array todo). Com mais tempo, eu faria o app salvar as ações separadamente ("adicionou nota X", "adicionou nota Y") e juntar as duas ao sincronizar (como um histórico de eventos).
 
 ## 4. O bug mais difícil (máx 3 linhas)
 
-<!-- O bug que mais demorei para encontrar foi: [qual]. Porque: [por que foi difícil]. -->
+O bug que mais demorei para resolver foi fazer os testes do hook `useOfflineQueue` funcionarem no Vitest. Porque: O ambiente de testes do React Native dava erro de "Invalid Hook Call" ao testar o hook puro, a saída foi criar um componente falso ('dummy') só para rodar o hook dentro dos testes.
 
 ## 5. O que eu NÃO mexeria em produção (máx 3 linhas)
 
-<!-- Se este fosse um app real, o arquivo que eu NÃO refatoraria agora é: [qual]. Porque: [justifique — custo vs benefício]. -->
+Se este fosse um app real, o arquivo que eu NÃO refatoraria agora é a `lib/api.ts`. Porque mudar todas as chamadas "na mão" agora pode quebrar o app todo. Em um projeto real, compensa mais esperar o backend ficar pronto e gerar esse arquivo ou um SDK de forma automática com alguma ferramenta tipo Swagger.
