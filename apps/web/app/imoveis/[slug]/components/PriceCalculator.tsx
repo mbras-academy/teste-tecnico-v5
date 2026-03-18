@@ -46,13 +46,13 @@ export function PriceCalculator({ property }: PriceCalculatorProps) {
   }, [costs.basePrice, downPaymentPct, termYears, annualRate]);
 
   return (
-    <div style={{ padding: 24, border: "1px solid #e2e8f0", borderRadius: 12 }}>
-      <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 16 }}>
+    <div className="luxury-card" style={{ padding: 32, border: "1px solid #f3f4f6", borderRadius: 16 }}>
+      <h3 style={{ fontSize: 20, fontWeight: 500, marginBottom: 24, color: "#111827", letterSpacing: "-0.01em" }}>
         Simulação de Custos
       </h3>
 
       <div style={{ marginBottom: 16 }}>
-        <label>
+        <label style={{ fontSize: 14, color: "#4b5563", fontWeight: 500 }}>
           Entrada: {downPaymentPct}%
           <input
             type="range"
@@ -61,13 +61,13 @@ export function PriceCalculator({ property }: PriceCalculatorProps) {
             step={5}
             value={downPaymentPct}
             onChange={(e) => setDownPaymentPct(Number(e.target.value))}
-            style={{ width: "100%", marginTop: 4 }}
+            style={{ width: "100%", marginTop: 8, accentColor: "#111827" }}
           />
         </label>
       </div>
 
       <div style={{ marginBottom: 16 }}>
-        <label>
+        <label style={{ fontSize: 14, color: "#4b5563", fontWeight: 500 }}>
           Prazo: {termYears} anos
           <input
             type="range"
@@ -76,46 +76,46 @@ export function PriceCalculator({ property }: PriceCalculatorProps) {
             step={5}
             value={termYears}
             onChange={(e) => setTermYears(Number(e.target.value))}
-            style={{ width: "100%", marginTop: 4 }}
+            style={{ width: "100%", marginTop: 8, accentColor: "#111827" }}
           />
         </label>
       </div>
 
-      <table style={{ width: "100%", borderCollapse: "collapse" }}>
+      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, color: "#374151" }}>
         <tbody>
           <tr>
-            <td style={{ padding: 8, borderBottom: "1px solid #f1f5f9" }}>Valor do imóvel</td>
-            <td style={{ padding: 8, borderBottom: "1px solid #f1f5f9", textAlign: "right", fontWeight: 600 }}>
+            <td style={{ padding: "12px 0", borderBottom: "1px solid #f3f4f6" }}>Valor do imóvel</td>
+            <td style={{ padding: "12px 0", borderBottom: "1px solid #f3f4f6", textAlign: "right", fontWeight: 500, color: "#111827" }}>
               {formatPrice(costs.basePrice)}
             </td>
           </tr>
           <tr>
-            <td style={{ padding: 8, borderBottom: "1px solid #f1f5f9" }}>ITBI (3%)</td>
-            <td style={{ padding: 8, borderBottom: "1px solid #f1f5f9", textAlign: "right" }}>
+            <td style={{ padding: "12px 0", borderBottom: "1px solid #f3f4f6" }}>ITBI (3%)</td>
+            <td style={{ padding: "12px 0", borderBottom: "1px solid #f3f4f6", textAlign: "right" }}>
               {formatPrice(costs.itbi)}
             </td>
           </tr>
           <tr>
-            <td style={{ padding: 8, borderBottom: "1px solid #f1f5f9" }}>Registro</td>
-            <td style={{ padding: 8, borderBottom: "1px solid #f1f5f9", textAlign: "right" }}>
+            <td style={{ padding: "12px 0", borderBottom: "1px solid #f3f4f6" }}>Registro</td>
+            <td style={{ padding: "12px 0", borderBottom: "1px solid #f3f4f6", textAlign: "right" }}>
               {formatPrice(costs.registryFee)}
             </td>
           </tr>
           <tr>
-            <td style={{ padding: 8, borderBottom: "1px solid #e2e8f0", fontWeight: 600 }}>Total</td>
-            <td style={{ padding: 8, borderBottom: "1px solid #e2e8f0", textAlign: "right", fontWeight: 700, fontSize: 18 }}>
+            <td style={{ padding: "16px 0", borderBottom: "1px solid #e5e7eb", fontWeight: 600, color: "#111827" }}>Total Estimado</td>
+            <td style={{ padding: "16px 0", borderBottom: "1px solid #e5e7eb", textAlign: "right", fontWeight: 600, fontSize: 18, color: "#111827" }}>
               {formatPrice(costs.total)}
             </td>
           </tr>
           <tr>
-            <td style={{ padding: 8 }}>Entrada ({downPaymentPct}%)</td>
-            <td style={{ padding: 8, textAlign: "right" }}>
+            <td style={{ padding: "16px 0 8px 0", color: "#6b7280" }}>Entrada ({downPaymentPct}%)</td>
+            <td style={{ padding: "16px 0 8px 0", textAlign: "right", fontWeight: 500 }}>
               {formatPrice(financing.downPayment)}
             </td>
           </tr>
           <tr>
-            <td style={{ padding: 8, fontWeight: 600 }}>Parcela mensal estimada</td>
-            <td style={{ padding: 8, textAlign: "right", fontWeight: 700, color: "#059669" }}>
+            <td style={{ padding: "8px 0", fontWeight: 500, color: "#111827" }}>Parcela mensal</td>
+            <td style={{ padding: "8px 0", textAlign: "right", fontWeight: 500, fontSize: 16, color: "#111827" }}>
               {formatPrice(financing.monthlyPayment)}
             </td>
           </tr>
