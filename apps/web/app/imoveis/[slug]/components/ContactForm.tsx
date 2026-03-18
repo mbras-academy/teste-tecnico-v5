@@ -28,21 +28,23 @@ export function ContactForm({ propertyId, propertyTitle }: ContactFormProps) {
 
   if (submitted) {
     return (
-      <div style={{ padding: 24, textAlign: "center", color: "#059669" }}>
-        <p style={{ fontSize: 18, fontWeight: 600 }}>Mensagem enviada!</p>
-        <p>Entraremos em contato em até 24h.</p>
+      <div className="luxury-card" style={{ padding: 40, textAlign: "center", justifyContent: "center", border: "1px solid #f3f4f6", borderRadius: 16 }}>
+        <p style={{ fontSize: 20, fontWeight: 500, color: "#111827", marginBottom: 8 }}>Mensagem enviada!</p>
+        <p style={{ color: "#4b5563", fontSize: 15 }}>Entraremos em contato em até 24h.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ padding: 24, border: "1px solid #e2e8f0", borderRadius: 12 }}>
-      <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 16 }}>Agendar visita</h3>
-      <input placeholder="Nome" value={name} onChange={(e) => setName(e.target.value)} required />
-      <input placeholder="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <input placeholder="Telefone" value={phone} onChange={(e) => setPhone(e.target.value)} />
-      <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} />
-      <button type="submit">Enviar</button>
+    <form onSubmit={handleSubmit} className="luxury-card" style={{ padding: 32, border: "1px solid #f3f4f6", borderRadius: 16 }}>
+      <h3 style={{ fontSize: 20, fontWeight: 500, marginBottom: 24, color: "#111827", letterSpacing: "-0.01em" }}>
+        Agendar visita
+      </h3>
+      <input className="luxury-input" placeholder="Nome" value={name} onChange={(e) => setName(e.target.value)} required />
+      <input className="luxury-input" placeholder="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+      <input className="luxury-input" placeholder="Telefone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+      <textarea className="luxury-input" value={message} onChange={(e) => setMessage(e.target.value)} rows={4} style={{ resize: "vertical" }} />
+      <button className="luxury-btn-primary" type="submit" style={{ marginTop: 8 }}>Enviar</button>
     </form>
   );
 }

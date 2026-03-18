@@ -100,33 +100,36 @@ export function SearchFilters() {
     <div
       data-testid="search-filters"
       style={{
-        backgroundColor: "#f8fafc",
-        padding: 24,
-        borderRadius: 12,
-        marginBottom: 32,
-        border: "1px solid #e2e8f0"
+        backgroundColor: "#ffffff",
+        padding: "32px 24px",
+        borderRadius: 16,
+        marginBottom: 40,
+        boxShadow: "0 2px 10px rgba(0,0,0,0.02)",
+        border: "1px solid #f3f4f6"
       }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 24 }}>
+      <div className="filter-grid">
 
         {/* Bairros */}
         <div data-testid="bairro-filter">
-          <label style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>Bairros</label>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <label style={{ display: "block", fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "#6b7280", fontWeight: 600, marginBottom: 12 }}>Bairros</label>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {NEIGHBORHOODS.map(n => (
               <button
                 key={n}
                 onClick={() => toggleNeighborhood(n)}
                 aria-pressed={selectedNeighborhoods.includes(n)}
                 style={{
-                  padding: "6px 12px",
-                  borderRadius: 20,
+                  padding: "8px 16px",
+                  borderRadius: 30,
                   fontSize: 14,
+                  fontWeight: selectedNeighborhoods.includes(n) ? 500 : 400,
                   border: "1px solid",
-                  borderColor: selectedNeighborhoods.includes(n) ? "transparent" : "#cbd5e1",
-                  backgroundColor: selectedNeighborhoods.includes(n) ? "#3b82f6" : "white",
-                  color: selectedNeighborhoods.includes(n) ? "white" : "#475569",
-                  cursor: "pointer"
+                  borderColor: selectedNeighborhoods.includes(n) ? "#111827" : "#e5e7eb",
+                  backgroundColor: selectedNeighborhoods.includes(n) ? "#111827" : "white",
+                  color: selectedNeighborhoods.includes(n) ? "white" : "#4b5563",
+                  cursor: "pointer",
+                  transition: "all 0.2s"
                 }}
               >
                 {n}
@@ -137,8 +140,8 @@ export function SearchFilters() {
 
         {/* Faixa de Preço */}
         <div data-testid="price-filter">
-          <label style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>Preço (R$)</label>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <label style={{ display: "block", fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "#6b7280", fontWeight: 600, marginBottom: 12 }}>Preço (R$)</label>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <input
               type="number"
               placeholder="Min"
@@ -148,9 +151,9 @@ export function SearchFilters() {
                 setPriceMin(e.target.value);
                 updateUrl({ price_min: e.target.value });
               }}
-              style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+              style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #e5e7eb", outline: "none", fontSize: 14 }}
             />
-            <span>-</span>
+            <span style={{ color: "#9ca3af" }}>—</span>
             <input
               type="number"
               placeholder="Max"
@@ -160,15 +163,15 @@ export function SearchFilters() {
                 setPriceMax(e.target.value);
                 updateUrl({ price_max: e.target.value });
               }}
-              style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+              style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #e5e7eb", outline: "none", fontSize: 14 }}
             />
           </div>
-          {error && <p data-testid="price-error" style={{ color: "#ef4444", fontSize: 12, marginTop: 4 }}>{error}</p>}
+          {error && <p data-testid="price-error" style={{ color: "#b91c1c", fontSize: 12, marginTop: 6 }}>{error}</p>}
         </div>
 
         {/* Suítes */}
         <div data-testid="suites-filter">
-          <label style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>Suítes</label>
+          <label style={{ display: "block", fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "#6b7280", fontWeight: 600, marginBottom: 12 }}>Suítes</label>
           <div style={{ display: "flex", gap: 8 }}>
             {SUITE_OPTIONS.map(opt => {
               const val = opt.replace("+", "");
@@ -179,13 +182,16 @@ export function SearchFilters() {
                   onClick={() => handleSuitesChange(opt)}
                   style={{
                     flex: 1,
-                    padding: "8px",
-                    borderRadius: 6,
+                    padding: "10px",
+                    borderRadius: 8,
+                    fontSize: 14,
+                    fontWeight: isActive ? 500 : 400,
                     border: "1px solid",
-                    borderColor: isActive ? "transparent" : "#cbd5e1",
-                    backgroundColor: isActive ? "#3b82f6" : "white",
-                    color: isActive ? "white" : "#475569",
-                    cursor: "pointer"
+                    borderColor: isActive ? "#111827" : "#e5e7eb",
+                    backgroundColor: isActive ? "#111827" : "white",
+                    color: isActive ? "white" : "#4b5563",
+                    cursor: "pointer",
+                    transition: "all 0.2s"
                   }}
                 >
                   {opt}
@@ -197,7 +203,7 @@ export function SearchFilters() {
 
         {/* Metragem */}
         <div data-testid="area-filter">
-          <label style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>Área Mínima (m²)</label>
+          <label style={{ display: "block", fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "#6b7280", fontWeight: 600, marginBottom: 12 }}>Área Mínima (m²)</label>
           <input
             type="number"
             placeholder="Ex: 50"
@@ -207,22 +213,25 @@ export function SearchFilters() {
               setAreaMin(e.target.value);
               updateUrl({ area_min: e.target.value });
             }}
-            style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #cbd5e1" }}
+            style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #e5e7eb", outline: "none", fontSize: 14 }}
           />
         </div>
       </div>
 
-      <div style={{ marginTop: 16, display: "flex", justifyContent: "flex-end" }}>
+      <div style={{ marginTop: 24, display: "flex", justifyContent: "flex-end" }}>
         <button
+          className="luxury-btn"
           onClick={clearFilters}
           data-testid="clear-filters"
           style={{
-            color: "#64748b",
+            color: "#6b7280",
             backgroundColor: "transparent",
             border: "none",
             cursor: "pointer",
-            fontSize: 14,
-            textDecoration: "underline"
+            fontSize: 13,
+            fontWeight: 500,
+            textTransform: "uppercase",
+            letterSpacing: "0.05em"
           }}
         >
           Limpar Filtros

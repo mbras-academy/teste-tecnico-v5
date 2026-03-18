@@ -46,12 +46,12 @@ export function GalleryClient({ photos, title }: GalleryClientProps) {
 
   return (
     <div>
-      <div style={{ position: "relative", width: "100%", aspectRatio: "4/3" }}>
+      <div className="gallery-hero">
         <Image
           src={photos[currentIndex]}
           alt={`${title} - Foto ${currentIndex + 1}`}
           fill
-          style={{ objectFit: "cover", borderRadius: 12 }}
+          style={{ objectFit: "cover", borderRadius: "16px 16px 0 0" }}
           priority={currentIndex === 0}
         />
 
@@ -97,18 +97,19 @@ export function GalleryClient({ photos, title }: GalleryClientProps) {
       </div>
 
       {/* Thumbnails */}
-      <div style={{ display: "flex", gap: 8, marginTop: 12, overflowX: "auto" }}>
+      <div style={{ display: "flex", gap: 12, padding: "16px 24px", overflowX: "auto", borderTop: "1px solid #f3f4f6" }}>
         {photos.map((src, i) => (
           <button
             key={i}
             onClick={() => setCurrentIndex(i)}
             style={{
-              border: i === currentIndex ? "2px solid #0f172a" : "2px solid transparent",
+              border: i === currentIndex ? "2px solid #111827" : "2px solid transparent",
               borderRadius: 8,
               padding: 0,
               cursor: "pointer",
-              opacity: loadedImages.has(i) ? 1 : 0.5,
+              opacity: loadedImages.has(i) ? 1 : 0.6,
               flexShrink: 0,
+              transition: "opacity 0.2s"
             }}
           >
             <Image
@@ -116,13 +117,13 @@ export function GalleryClient({ photos, title }: GalleryClientProps) {
               alt={`Thumbnail ${i + 1}`}
               width={80}
               height={60}
-              style={{ objectFit: "cover", borderRadius: 6 }}
+              style={{ objectFit: "cover", borderRadius: 4 }}
             />
           </button>
         ))}
       </div>
 
-      <p style={{ textAlign: "center", color: "#64748b", marginTop: 8 }}>
+      <p style={{ textAlign: "center", color: "#9ca3af", fontSize: 13, letterSpacing: "0.05em", paddingBottom: 16 }}>
         {currentIndex + 1} / {photos.length}
       </p>
     </div>

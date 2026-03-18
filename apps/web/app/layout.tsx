@@ -1,5 +1,6 @@
 // apps/web/app/layout.tsx
 import type { Metadata } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Portal Imobiliário",
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body style={{ fontFamily: "system-ui, sans-serif", margin: 0 }}>
-        <main style={{ maxWidth: 1280, margin: "0 auto", padding: "24px 16px" }}>
+      <body>
+        <main className="page-container">
           {children}
         </main>
       </body>
