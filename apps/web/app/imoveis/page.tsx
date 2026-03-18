@@ -1,37 +1,39 @@
 // apps/web/app/imoveis/page.tsx
 // ⚠️ MÓDULO 2A: Refatore para Server Component
-"use client";
-
-import { useEffect, useState } from "react";
 import { PropertyCard } from "./components/PropertyCard";
+import { fetchProperties } from "../../lib/api";
 import type { PropertySummary } from "@repo/shared/domain/Property";
 
-export default function ImoveisPage() {
-  const [properties, setProperties] = useState<PropertySummary[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+type SearchParams = {
+  neighborhood?: string;
+  price_min?: string;
+  price_max?: string;
+  suites_min?: string;
+  area_min?: string;
+};
 
-  // BUG: Deveria ser Server Component com fetch direto
-  useEffect(() => {
-    fetch("/api/properties")
-      .then((r) => r.json())
-      .then((data) => {
-        setProperties(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
+export default async function ImoveisPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const sp = await searchParams;
 
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const filters = {
+    neighborhoods: sp.neighborhood ? sp.neighborhood.split(",") : undefined,
+    priceMin: sp.price_min ? Number(sp.price_min) : undefined,
+    priceMax: sp.price_max ? Number(sp.price_max) : undefined,
+    suitesMin: sp.suites_min ? Number(sp.suites_min) : undefined,
+    areaMin: sp.area_min ? Number(sp.area_min) : undefined,
   };
 
-  if (loading) return <p>Carregando...</p>;
+  let properties: PropertySummary[] = [];
+  try {
+    properties = await fetchProperties(filters);
+  } catch (error) {
+    console.error("Failed to fetch properties:", error);
+    // Graceful degradation para dev mode sem backend
+  }
 
   return (
     <div>
@@ -40,13 +42,8 @@ export default function ImoveisPage() {
       {/* TODO: SearchFilters vai aqui (Módulo 3) */}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
-        {properties.map((prop) => (
-          <PropertyCard
-            key={prop.id}
-            property={prop}
-            onFavorite={toggleFavorite}
-            isFavorited={favorites.has(prop.id)}
-          />
+        {properties.map((prop: PropertySummary) => (
+          <PropertyCard key={prop.id} property={prop} />
         ))}
       </div>
     </div>

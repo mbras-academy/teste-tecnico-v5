@@ -1,36 +1,32 @@
 // apps/web/app/imoveis/[slug]/page.tsx
 // ⚠️ MÓDULO 2B: Refatore as boundaries server/client
-"use client";
-
-import { useEffect, useState } from "react";
+import { notFound } from "next/navigation";
 import { GalleryClient } from "./components/GalleryClient";
 import { PriceCalculator } from "./components/PriceCalculator";
 import { ContactForm } from "./components/ContactForm";
-import type { Property } from "@repo/shared/domain/Property";
+import { fetchPropertyBySlug } from "../../../lib/api";
 
-export default function PropertyPage({ params }: { params: { slug: string } }) {
-  const [property, setProperty] = useState<Property | null>(null);
-  const [loading, setLoading] = useState(true);
+export default async function PropertyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  let property = null;
+  try {
+    property = await fetchPropertyBySlug(slug);
+  } catch (error) {
+    console.error(`Failed to fetch property by slug (${slug}):`, error);
+  }
 
-  useEffect(() => {
-    fetch(`/api/properties/${params.slug}`)
-      .then((r) => r.json())
-      .then((data) => {
-        setProperty(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, [params.slug]);
-
-  if (loading) return <p>Carregando...</p>;
-  if (!property) return <p>Imóvel não encontrado</p>;
+  if (!property) notFound();
 
   return (
     <div style={{ maxWidth: 1200, margin: "0 auto", padding: 24 }}>
-      {/* Galeria (deve permanecer client) */}
+      {/* Galeria (permanece client) */}
       <GalleryClient photos={property.photos} title={property.title} />
 
-      {/* Info do imóvel (pode ser server) */}
+      {/* Info do imóvel — renderizado no servidor */}
       <div style={{ marginTop: 32 }}>
         <h1 style={{ fontSize: 32, fontWeight: 700 }}>{property.title}</h1>
         <p style={{ fontSize: 18, color: "#64748b", marginTop: 4 }}>
@@ -41,7 +37,7 @@ export default function PropertyPage({ params }: { params: { slug: string } }) {
         </p>
       </div>
 
-      {/* Calculadora (deve permanecer client) */}
+      {/* Calculadora (permanece client) */}
       <div style={{ marginTop: 32 }}>
         <PriceCalculator property={property} />
       </div>
